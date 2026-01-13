@@ -5,6 +5,13 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import './App.css';
 
+function Home() {
+    return <div>
+        <span className="fs-1">Мисте́цтво</span>
+        <span className="fs-4"> - галузь людської культури, в якій за допомогою знаків через конкретні о́брази світу  виражаються його узагальнені сенси. Зазвичай поділяється на літературу, образотворче мистецтво, декоративно-ужиткове, сценічне, музику та архітектуру.</span>
+    </div>
+}
+
 function Bio() {
     return <div className="d-flex flex-column gap-5">
         <h1>Казими́р Севери́нович Мале́вич (1879 – 1935)</h1>
@@ -60,16 +67,19 @@ function App() {
         <BrowserRouter>
             <nav className="nav">
                 <ul className="nav-list">
-                    <li className="nav-item"><Link to="/" className="nav-link">Біографія</Link></li>
+                    <li className="nav-item"><Link to="/" className="nav-link">Головна</Link></li>
+                    <li className="nav-item"><Link to="/bio" className="nav-link">Біографія</Link></li>
                     <li className="nav-item"><Link to="/most-famous-picture" className="nav-link">Найвідоміша картина</Link></li>
                     <li className="nav-item"><Link to="/gallery" className="nav-link">Галерея</Link></li>
                 </ul>
             </nav>
             <main className="content">
                 <Routes>
-                    <Route path="/" element={<Bio/>}/>
+                    <Route path="/" element={<Home/>}/>
+                    <Route path="/bio" element={<Bio/>}/>
                     <Route path="/most-famous-picture" element={<MostFamousPicture/>}/>
                     <Route path="/gallery" element={<Gallery/>}/>
+                    <Route path="*" element={<Home/>}/>
                 </Routes>
             </main>
         </BrowserRouter>
